@@ -55,13 +55,13 @@ Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, 
 
 **Setup.** Let $X&#95;1, \dots, X&#95;n \in \mathbb{R}^{T \times d}$ have i.i.d. $\mathcal{N}(0, 1)$ entries and planted indices $q&#95;i \in \{1, \dots, T\}$ independent of $X&#95;i$. By permutation symmetry within each sequence, set $q&#95;i = 1$ without loss of generality. Define
 
-$$C_T = \{s \in \mathbb{R}^T : s_1 \ge s_t\ \forall\, t = 2, \dots, T\}, \qquad K = C_T^n \subset \mathbb{R}^{nT}.$$
+$$C&#95;T = \{s \in \mathbb{R}^T : s&#95;1 \ge s&#95;t\ \forall\, t = 2, \dots, T\}, \qquad K = C&#95;T^n \subset \mathbb{R}^{nT}.$$
 
 Strict feasibility ($\exists\, p \in \mathbb{R}^d$ with $(x&#95;{i,1} - x&#95;{i,t})^\top p \ge 1$ for all $i, t \ge 2$) holds if and only if $L \cap \mathrm{int}(K) \neq \emptyset$.
 
 1. **Polar cone.** The polar of $C&#95;T$ is
 
-   $$C_T^\circ = \{w \in \mathbb{R}^T : \langle w, s \rangle \le 0\ \forall\, s \in C_T\} = \mathrm{cone}\{e_t - e_1 : t = 2, \dots, T\} \subset \mathbf{1}_T^\perp.$$
+   $$C&#95;T^\circ = \{w \in \mathbb{R}^T : \langle w, s \rangle \le 0\ \forall\, s \in C&#95;T\} = \mathrm{cone}\{e&#95;t - e&#95;1 : t = 2, \dots, T\} \subset \mathbf{1}&#95;T^\perp.$$
 
    Every $w \in C&#95;T^\circ$ satisfies $w&#95;t \ge 0$ for $t \ge 2$ and $w&#95;1 = -\sum&#95;{t=2}^T w&#95;t \le 0$, so $C&#95;T^\circ$ is pointed and is not a linear subspace for $T \ge 2$. Its product polar is $K^\circ = (C&#95;T^\circ)^n$.
 2. **Farkas/Gordan separation.** Because $K$ is a closed convex cone with nonempty interior, Hahn-Banach separation gives
@@ -73,7 +73,7 @@ Strict feasibility ($\exists\, p \in \mathbb{R}^d$ with $(x&#95;{i,1} - x&#95;{i
    * If $d \ge nT$, $L = \mathbb{R}^{nT}$ almost surely, so feasibility holds with probability 1 (here $\alpha = n/d \le 1/T < 1/\delta(C&#95;T^\circ)$ since $\delta(C&#95;T^\circ) < T - 1$).
    * If $d < nT$, left-orthogonal invariance of $G$ makes $L^\perp$ uniform on the Grassmannian of $(nT - d)$-dimensional subspaces of $\mathbb{R}^{nT}$. Applying the approximate kinematic formula (Amelunxen, Lotz, McCoy, and Tropp 2014, Theorem I) with $\delta(K^\circ) = n\,\delta(C&#95;T^\circ)$ gives, for every $\epsilon > 0$:
 
-     $$\alpha \le \alpha_c(T) - \epsilon \implies \mathbb{P}(\text{feasible}) \ge 1 - C e^{-c_\epsilon d / T}, \qquad \alpha \ge \alpha_c(T) + \epsilon \implies \mathbb{P}(\text{feasible}) \le C e^{-c_\epsilon d / T},$$
+     $$\alpha \le \alpha&#95;c(T) - \epsilon \implies \mathbb{P}(\text{feasible}) \ge 1 - C e^{-c&#95;\epsilon d / T}, \qquad \alpha \ge \alpha&#95;c(T) + \epsilon \implies \mathbb{P}(\text{feasible}) \le C e^{-c&#95;\epsilon d / T},$$
 
      where $\alpha&#95;c(T) = 1/\delta(C&#95;T^\circ)$ and the $\text{finite-}d$ transition width is $O(\sqrt{nT})/d = O(\sqrt{T/d})$ in $\alpha$. (Theorem 2 below also provides a self-contained proof covering $\rho = 0$.)
 
@@ -85,21 +85,21 @@ Strict feasibility ($\exists\, p \in \mathbb{R}^d$ with $(x&#95;{i,1} - x&#95;{i
 
 **Exact $O(T \log T)$ projection.** By Moreau's decomposition ($g = \Pi&#95;{C&#95;T}(g) + \Pi&#95;{C&#95;T^\circ}(g)$ orthogonally),
 
-$$\delta(C_T^\circ) = \mathbb{E}\big[\|\Pi_{C_T^\circ}(g)\|_2^2\big] = \mathbb{E}\big[\mathrm{dist}^2(g, C_T)\big].$$
+$$\delta(C&#95;T^\circ) = \mathbb{E}\big[\|\Pi&#95;{C&#95;T^\circ}(g)\|&#95;2^2\big] = \mathbb{E}\big[\mathrm{dist}^2(g, C&#95;T)\big].$$
 
 Fixing $s&#95;1 = u \in \mathbb{R}$, the closest $s \in C&#95;T$ sets $s&#95;t = \min(u, g&#95;t)$ for $t \ge 2$, which reduces the projection to isotonic regression on a $T$-node star graph:
 
-$$\mathrm{dist}^2(g, C_T) = \min_{u \in \mathbb{R}} h(u; g), \qquad h(u; g) := (u - g_1)^2 + \sum_{t=2}^T (g_t - u)_+^2, \qquad (x)_+ := \max(0, x).$$
+$$\mathrm{dist}^2(g, C&#95;T) = \min&#95;{u \in \mathbb{R}} h(u; g), \qquad h(u; g) := (u - g&#95;1)^2 + \sum&#95;{t=2}^T (g&#95;t - u)&#95;+^2, \qquad (x)&#95;+ := \max(0, x).$$
 
 Setting $h'(u; g) = 0$ gives the unique optimality condition
 
-$$u^* - g_1 = \sum_{t=2}^T (g_t - u^*)_+.$$
+$$u^&#42; - g&#95;1 = \sum&#95;{t=2}^T (g&#95;t - u^&#42;)&#95;+.$$
 
 Sorting the distractors $g&#95;{(1)} \ge g&#95;{(2)} \ge \dots \ge g&#95;{(T-1)}$ gives a closed-form algorithm with no `nnls` call: if $g&#95;1 \ge g&#95;{(1)}$, then $u^&#42; = g&#95;1$ (distance $0$); otherwise $u^&#42; = \bar{g}&#95;k := (g&#95;1 + \sum&#95;{j=1}^k g&#95;{(j)})/(k + 1)$ for the unique $k$ satisfying $g&#95;{(k)} > \bar{g}&#95;k \ge g&#95;{(k+1)}$.
 
 **Proposition 1 ($\text{Large-}T$ scaling).** As $T \to \infty$,
 
-$$\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1), \qquad \alpha_c(T) = \frac{1}{2\ln T - 3\ln(2\ln T) + O(1)} \sim \frac{1}{2\ln T}.$$
+$$\delta(C&#95;T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1), \qquad \alpha&#95;c(T) = \frac{1}{2\ln T - 3\ln(2\ln T) + O(1)} \sim \frac{1}{2\ln T}.$$
 
 *Proof.* Let $\bar{\Phi}(u) = \mathbb{P}(Z > u)$ and $\phi(u) = (2\pi)^{-1/2} e^{-u^2/2}$. Differentiating $\phi(u)(u^{-1} - u^{-3})$ and $\phi(u)(u^{-1} - u^{-3} + 3u^{-5})$ gives, for all $u > 0$,
 
@@ -107,20 +107,20 @@ $$\phi(u)\left(\frac{1}{u} - \frac{1}{u^3}\right) \le \bar{\Phi}(u) \le \phi(u)\
 
 Substituting into $\mathbb{E}[(Z - u)&#95;+] = \phi(u) - u\bar{\Phi}(u)$ and $\mathbb{E}[(Z - u)&#95;+^2] = (1 + u^2)\bar{\Phi}(u) - u\phi(u)$ yields, for all $u \ge \sqrt{6}$:
 
-$$\frac{\phi(u)}{2 u^2} \le \mathbb{E}[(Z - u)_+] \le \frac{\phi(u)}{u^2}, \qquad \mathbb{E}[(Z - u)_+^2] \le \phi(u)\left(\frac{2}{u^3} + \frac{3}{u^5}\right) \le \frac{3\phi(u)}{u^3}.$$
+$$\frac{\phi(u)}{2 u^2} \le \mathbb{E}[(Z - u)&#95;+] \le \frac{\phi(u)}{u^2}, \qquad \mathbb{E}[(Z - u)&#95;+^2] \le \phi(u)\left(\frac{2}{u^3} + \frac{3}{u^5}\right) \le \frac{3\phi(u)}{u^3}.$$
 
 * **Upper bound:** Pick $u&#95;T \ge \sqrt{6}$ solving $(T - 1)\frac{\phi(u&#95;T)}{u&#95;T^2} = u&#95;T$, so $(T - 1)\phi(u&#95;T) = u&#95;T^3$ and $u&#95;T^2 = 2\ln T - 3\ln(2\ln T) + O(1)$. Plugging the deterministic point $u&#95;T$ into $h(\cdot; g)$ gives
 
-  $$\delta(C_T^\circ) \le \mathbb{E}[h(u_T; g)] = u_T^2 + 1 + (T - 1)\mathbb{E}[(Z - u_T)_+^2] \le u_T^2 + 1 + 3 = 2\ln T - 3\ln(2\ln T) + O(1).$$
+  $$\delta(C&#95;T^\circ) \le \mathbb{E}[h(u&#95;T; g)] = u&#95;T^2 + 1 + (T - 1)\mathbb{E}[(Z - u&#95;T)&#95;+^2] \le u&#95;T^2 + 1 + 3 = 2\ln T - 3\ln(2\ln T) + O(1).$$
 
 * **Lower bound:** Pick $u&#95;0 \ge \sqrt{6}$ solving $(T - 1)\frac{\phi(u&#95;0)}{2u&#95;0^2} = 2u&#95;0$, so $(T - 1)\phi(u&#95;0) = 4u&#95;0^3$ and $u&#95;0^2 = 2\ln T - 3\ln(2\ln T) + O(1)$. Let $Y&#95;t = (g&#95;t - u&#95;0)&#95;+$ ($t \ge 2$) and $S = \sum&#95;{t=2}^T Y&#95;t$, so $\mathbb{E}[S] \ge 2u&#95;0$ and $\sum&#95;{t=2}^T \mathbb{E}[Y&#95;t^2] \le 12$.
   By strict convexity of $h(\cdot; g)$, $u^&#42; < u&#95;0 \iff h'(u&#95;0; g) > 0 \iff S < u&#95;0 - g&#95;1$, which implies $\{u^&#42; < u&#95;0\} \subset \{g&#95;1 < -u&#95;0/2\} \cup \{S < \frac{3}{2}u&#95;0\}$. Using $e^{-x} \le 1 - x + \frac{x^2}{2} \le \exp(-x + \frac{x^2}{2})$ for $x \ge 0$ with $\lambda = 1/4$:
 
-  $$\mathbb{P}\!\left(S < \frac{3}{2} u_0\right) \le e^{\frac{3}{2}\lambda u_0} \prod_{t=2}^T \mathbb{E}[e^{-\lambda Y_t}] \le \exp\!\left(\frac{3}{8} u_0 - \frac{1}{4}\mathbb{E}[S] + \frac{1}{32}\sum_{t=2}^T \mathbb{E}[Y_t^2]\right) \le \exp\!\left(-\frac{u_0}{8} + \frac{3}{8}\right).$$
+  $$\mathbb{P}\!\left(S < \frac{3}{2} u&#95;0\right) \le e^{\frac{3}{2}\lambda u&#95;0} \prod&#95;{t=2}^T \mathbb{E}[e^{-\lambda Y&#95;t}] \le \exp\!\left(\frac{3}{8} u&#95;0 - \frac{1}{4}\mathbb{E}[S] + \frac{1}{32}\sum&#95;{t=2}^T \mathbb{E}[Y&#95;t^2]\right) \le \exp\!\left(-\frac{u&#95;0}{8} + \frac{3}{8}\right).$$
 
   Combined with $\mathbb{P}(g&#95;1 < -u&#95;0/2) \le e^{-u&#95;0^2/8}$, this gives $\mathbb{P}(u^&#42; < u&#95;0) \le 2 e^{-u&#95;0/8 + 3/8}$. Finally, $h(u^&#42;; g) \ge (u&#95;0 - g&#95;1)&#95;+^2 \mathbf{1}&#95;{u^&#42; \ge u&#95;0}$, and Cauchy-Schwarz bounds $\mathbb{E}[(u&#95;0 - g&#95;1)&#95;+^2 \mathbf{1}&#95;{u^&#42; < u&#95;0}] \le \sqrt{\mathbb{E}[(u&#95;0 - g&#95;1)&#95;+^4]\,\mathbb{P}(u^&#42; < u&#95;0)} = o(1)$ as $T \to \infty$, leaving
 
-  $$\delta(C_T^\circ) \ge \mathbb{E}[(u_0 - g_1)_+^2] - o(1) = u_0^2 + 1 - o(1) = 2\ln T - 3\ln(2\ln T) - O(1). \qquad \blacksquare$$
+  $$\delta(C&#95;T^\circ) \ge \mathbb{E}[(u&#95;0 - g&#95;1)&#95;+^2] - o(1) = u&#95;0^2 + 1 - o(1) = 2\ln T - 3\ln(2\ln T) - O(1). \qquad \blacksquare$$
 
 *Why $\delta(C&#95;T^\circ)$ grows so slowly at small $T$:* The $-3\ln(2\ln T)$ correction offsets $2\ln T$, so $\delta(C&#95;T^\circ)$ only moves from $0.500$ ($T = 2$) to $2.507$ ($T = 16$).
 
@@ -130,31 +130,31 @@ $$\frac{\phi(u)}{2 u^2} \le \mathbb{E}[(Z - u)_+] \le \frac{\phi(u)}{u^2}, \qqua
 
 In `src/attnmargin/data.py`, each sequence (with $q&#95;i = 1$ WLOG) has
 
-$$x_{i,1} = \xi_{i,1} + a_v y_i e_{\mathrm{val}} + a_k e_{\mathrm{key}}, \qquad x_{i,t} = \xi_{i,t} \quad (t = 2, \dots, T),$$
+$$x&#95;{i,1} = \xi&#95;{i,1} + a&#95;v y&#95;i e&#95;{\mathrm{val}} + a&#95;k e&#95;{\mathrm{key}}, \qquad x&#95;{i,t} = \xi&#95;{i,t} \quad (t = 2, \dots, T),$$
 
 where $y&#95;i \stackrel{\text{iid}}{\sim} \mathrm{Uniform}\{-1, +1\}$ and $\xi&#95;{i,t} \stackrel{\text{iid}}{\sim} \mathcal{N}(0, I&#95;d)$ (in Stage 1/1c, $a&#95;v = a&#95;k = \rho$). Split $p = (p&#95;{\mathrm{val}}, p&#95;{\mathrm{key}}, \tilde{p}) \in \mathbb{R} \times \mathbb{R} \times \mathbb{R}^{d-2}$ and let $\tilde{G} \in \mathbb{R}^{nT \times (d-2)}$ collect the remaining noise coordinates.
 
 Define per-sequence shift vectors $\Xi&#95;{i,\mathrm{key}}, \Xi&#95;{i,\mathrm{val}} \in \mathbb{R}^T$ by
 
-$$(\Xi_{i,\mathrm{key}})_1 = 0, \quad (\Xi_{i,\mathrm{key}})_t = -(a_k + \xi_{i,1,\mathrm{key}} - \xi_{i,t,\mathrm{key}}) \quad (t \ge 2),$$
+$$(\Xi&#95;{i,\mathrm{key}})&#95;1 = 0, \quad (\Xi&#95;{i,\mathrm{key}})&#95;t = -(a&#95;k + \xi&#95;{i,1,\mathrm{key}} - \xi&#95;{i,t,\mathrm{key}}) \quad (t \ge 2),$$
 
-$$(\Xi_{i,\mathrm{val}})_1 = 0, \quad (\Xi_{i,\mathrm{val}})_t = -(y_i a_v + \xi_{i,1,\mathrm{val}} - \xi_{i,t,\mathrm{val}}) \quad (t \ge 2).$$
+$$(\Xi&#95;{i,\mathrm{val}})&#95;1 = 0, \quad (\Xi&#95;{i,\mathrm{val}})&#95;t = -(y&#95;i a&#95;v + \xi&#95;{i,1,\mathrm{val}} - \xi&#95;{i,t,\mathrm{val}}) \quad (t \ge 2).$$
 
 Because every $w&#95;i \in C&#95;T^\circ$ satisfies $\langle w&#95;i, \mathbf{1}&#95;T \rangle = 0$, shifting all $T$ scores of a sequence by a constant does not change inner products with $w&#95;i$. Thus $p$ is strictly feasible if and only if
 
-$$\max_{w \in K^\circ \cap B_1} \langle \tilde{G}\tilde{p} + p_{\mathrm{key}}\Xi_{\mathrm{key}} + p_{\mathrm{val}}\Xi_{\mathrm{val}},\, w \rangle < 0.$$
+$$\max&#95;{w \in K^\circ \cap B&#95;1} \langle \tilde{G}\tilde{p} + p&#95;{\mathrm{key}}\Xi&#95;{\mathrm{key}} + p&#95;{\mathrm{val}}\Xi&#95;{\mathrm{val}},\, w \rangle < 0.$$
 
 ### 2.1 Why the value coordinate drops out under balanced labels (Proved in AO)
 
 For $m \in \{0, 1\}$ (covering both feasibility at $m = 0$ and margin 1 at $m = 1$), define
 
-$$F_m(c_v, c_k, r) := \mathbb{E}_{g,\xi,y}\Big[\big\|\Pi_{C_T^\circ}(r g + c_k \Xi_{1,\mathrm{key}} + c_v \Xi_{1,\mathrm{val}} - m e_1)\big\|_2^2\Big].$$
+$$F&#95;m(c&#95;v, c&#95;k, r) := \mathbb{E}&#95;{g,\xi,y}\Big[\big\|\Pi&#95;{C&#95;T^\circ}(r g + c&#95;k \Xi&#95;{1,\mathrm{key}} + c&#95;v \Xi&#95;{1,\mathrm{val}} - m e&#95;1)\big\|&#95;2^2\Big].$$
 
 1. **Convexity:** $v \mapsto \|\Pi&#95;{C&#95;T^\circ}(v)\|&#95;2^2 = \mathrm{dist}^2(v, C&#95;T)$ is convex and its argument is affine in $(c&#95;v, c&#95;k, r)$, so $F&#95;m$ is jointly convex.
 2. **Evenness in $c&#95;v$:** When $\mathbb{P}(y = +1) = 1/2$, flipping $c&#95;v \mapsto -c&#95;v$ has the exact same distribution as flipping $(y, \xi&#95;{\cdot,\mathrm{val}}) \mapsto (-y, -\xi&#95;{\cdot,\mathrm{val}})$ (and $-m e&#95;1$ is unchanged), so $F&#95;m(-c&#95;v, c&#95;k, r) = F&#95;m(c&#95;v, c&#95;k, r)$.
 3. **Optimum at $c&#95;v = 0$:** By convexity and evenness,
 
-   $$F_m(0, c_k, r) = F_m\!\left(\frac{c_v + (-c_v)}{2}, c_k, r\right) \le \frac{1}{2} F_m(c_v, c_k, r) + \frac{1}{2} F_m(-c_v, c_k, r) = F_m(c_v, c_k, r).$$
+   $$F&#95;m(0, c&#95;k, r) = F&#95;m\!\left(\frac{c&#95;v + (-c&#95;v)}{2}, c&#95;k, r\right) \le \frac{1}{2} F&#95;m(c&#95;v, c&#95;k, r) + \frac{1}{2} F&#95;m(-c&#95;v, c&#95;k, r) = F&#95;m(c&#95;v, c&#95;k, r).$$
 
 Thus $c&#95;v = 0$ simultaneously minimizes $\|p\|&#95;2$ and minimizes the auxiliary constraint for all $a&#95;v \ge 0$. *(If class labels are imbalanced, $\mathbb{P}(y = +1) = \pi \neq 1/2$, symmetry breaks and $c&#95;v^&#42; \neq 0$, raising $\alpha&#95;c$ even at $a&#95;k = 0$.)*
 
@@ -162,15 +162,15 @@ Thus $c&#95;v = 0$ simultaneously minimizes $\|p\|&#95;2$ and minimizes the auxi
 
 Write $B&#95;\tau := -\tau \Xi&#95;{1,\mathrm{key}}$, so $(B&#95;\tau)&#95;1 = 0$, $(B&#95;\tau)&#95;t = \tau(a&#95;k + \xi&#95;{1,\mathrm{key}} - \xi&#95;{t,\mathrm{key}})$ for $t \ge 2$, and $g - B&#95;\tau = g + \tau \Xi&#95;{1,\mathrm{key}}$. Let
 
-$$f(\tau) := F_0(0, \tau, 1) = \mathbb{E}\big[\|\Pi_{C_T^\circ}(g - B_\tau)\|_2^2\big].$$
+$$f(\tau) := F&#95;0(0, \tau, 1) = \mathbb{E}\big[\|\Pi&#95;{C&#95;T^\circ}(g - B&#95;\tau)\|&#95;2^2\big].$$
 
 By Moreau's theorem, $\nabla&#95;w \big(\frac{1}{2}\|\Pi&#95;{C&#95;T^\circ}(w)\|&#95;2^2\big) = \Pi&#95;{C&#95;T^\circ}(w)$. Because $\xi$ is independent of $g$ with mean zero,
 
-$$f'(0) = -2 a_k\,\mathbb{E}\!\left[\sum_{t=2}^T (\Pi_{C_T^\circ}(g))_t\right] < 0 \qquad (\forall\, a_k > 0),$$
+$$f'(0) = -2 a&#95;k\,\mathbb{E}\!\left[\sum&#95;{t=2}^T (\Pi&#95;{C&#95;T^\circ}(g))&#95;t\right] < 0 \qquad (\forall\, a&#95;k > 0),$$
 
 since every $w \in C&#95;T^\circ$ has $w&#95;t \ge 0$ for $t \ge 2$ and $\mathbb{P}(g \notin C&#95;T) = 1 - 1/T > 0$. By convexity of $f$, $f(\tau) \ge f(0) = \delta(C&#95;T^\circ)$ for all $\tau \le 0$, whereas $\min&#95;{\tau \ge 0} f(\tau) < \delta(C&#95;T^\circ)$. Therefore
 
-$$\alpha_c(\rho, T) := \frac{1}{\min_{\tau \ge 0} f(\tau)} > \frac{1}{\delta(C_T^\circ)} = \alpha_c(0, T) \qquad (\forall\, a_k > 0),$$
+$$\alpha&#95;c(\rho, T) := \frac{1}{\min&#95;{\tau \ge 0} f(\tau)} > \frac{1}{\delta(C&#95;T^\circ)} = \alpha&#95;c(0, T) \qquad (\forall\, a&#95;k > 0),$$
 
 and any feasible solution above $\alpha&#95;c(0, T)$ must have $p&#95;{\mathrm{key}} > 0$ with probability $1 - e^{-cd}$.
 
@@ -186,62 +186,62 @@ and any feasible solution above $\alpha&#95;c(0, T)$ must have $p&#95;{\mathrm{k
 
 **Sub-exponential concentration lemma (used in both parts and Theorem 3).** For any fixed $(c&#95;v, c&#95;k, r) \in \mathbb{R}^2 \times \mathbb{R}&#95;{\ge 0}$ and $m \in \{0, 1\}$, set $Z&#95;i := \mathrm{dist}(r g&#95;i + c&#95;k \Xi&#95;{i,\mathrm{key}} + c&#95;v \Xi&#95;{i,\mathrm{val}} - m e&#95;1, C&#95;T)$. Since $\xi \mapsto (\xi&#95;1 - \xi&#95;t)&#95;{t=2}^T$ has Euclidean operator norm $\sqrt{T}$,
 
-$$Z_i \le r\|g_i\|_2 + |c_k|\sqrt{T}(\|\xi_{i,\mathrm{key}}\|_2 + \rho) + |c_v|\sqrt{T}(\|\xi_{i,\mathrm{val}}\|_2 + a_v) + m.$$
+$$Z&#95;i \le r\|g&#95;i\|&#95;2 + |c&#95;k|\sqrt{T}(\|\xi&#95;{i,\mathrm{key}}\|&#95;2 + \rho) + |c&#95;v|\sqrt{T}(\|\xi&#95;{i,\mathrm{val}}\|&#95;2 + a&#95;v) + m.$$
 
 Hence $Z&#95;1^2, \dots, Z&#95;n^2$ are i.i.d. sub-exponential random variables with uniformly bounded $\psi&#95;1$-Orlicz norm on any compact set of $(c&#95;v, c&#95;k, r)$. By Bernstein's inequality, for every $\delta > 0$:
 
-$$\mathbb{P}\!\left(\left|\frac{1}{n}\sum_{i=1}^n Z_i^2 - \mathbb{E}[Z_1^2]\right| \ge \delta\right) \le 2 \exp\!\left(-c_B(\delta)\, n\right).$$
+$$\mathbb{P}\!\left(\left|\frac{1}{n}\sum&#95;{i=1}^n Z&#95;i^2 - \mathbb{E}[Z&#95;1^2]\right| \ge \delta\right) \le 2 \exp\!\left(-c&#95;B(\delta)\, n\right).$$
 
 **Proof of Part 1 ($\alpha \le \alpha&#95;c(\rho, T) - \epsilon$: strict feasibility).**
 * *Step 1 (Compact cone base and minimax formulation):* Since $f'(0) < 0$ (Section 2.2) and $f(\tau) \to \infty$ as $\tau \to \infty$ (with positive probability, $\rho + \xi&#95;1 - \xi&#95;t < 0$ for some $t \ge 2$, making $\mathrm{dist}(g - B&#95;\tau, C&#95;T)$ grow linearly in $\tau$), there exists a finite minimizer $\tau^&#42; \in (0, \infty)$. Set $r^&#42; := 1/\tau^&#42;$, and define the compact convex slice of $K^\circ$:
 
-  $$\mathcal{W}_1 := \left\{ w = (B_m \lambda_1, \dots, B_m \lambda_n) \in K^\circ : \lambda \ge 0,\ \sum_{i=1}^n \sum_{t=2}^T \lambda_{i,t} = 1 \right\},$$
+  $$\mathcal{W}&#95;1 := \left\{ w = (B&#95;m \lambda&#95;1, \dots, B&#95;m \lambda&#95;n) \in K^\circ : \lambda \ge 0,\ \sum&#95;{i=1}^n \sum&#95;{t=2}^T \lambda&#95;{i,t} = 1 \right\},$$
 
   where $B&#95;m \in \mathbb{R}^{T \times (T-1)}$ has columns $e&#95;t - e&#95;1$ ($t \ge 2$). Every $w \in \mathcal{W}&#95;1$ has $\sum&#95;{i=1}^n (-w&#95;{i,1}) = 1$, so Cauchy-Schwarz gives $\|w\|&#95;2 \ge \sqrt{\sum&#95;i w&#95;{i,1}^2} \ge 1/\sqrt{n}$. Moreover,
 
-  $$\max_{w \in \mathcal{W}_1} \langle s, w \rangle = -\min_{i \in [n],\, t \ge 2} (s_{i,1} - s_{i,t}),$$
+  $$\max&#95;{w \in \mathcal{W}&#95;1} \langle s, w \rangle = -\min&#95;{i \in [n],\, t \ge 2} (s&#95;{i,1} - s&#95;{i,t}),$$
 
   so $\Phi&#95;1(\tilde{G}) := \min&#95;{\|\tilde{p}\|&#95;2 \le r^&#42;} \max&#95;{w \in \mathcal{W}&#95;1} \langle \tilde{G} \tilde{p} + \Xi&#95;{\mathrm{key}}, w \rangle < 0$ guarantees that $(0, 1, \tilde{p}^&#42;)$ achieves positive margin $-\Phi&#95;1(\tilde{G}) > 0$ on all $n(T - 1)$ constraints.
 
 * *Step 2 (CGMT comparison):* Both $B&#95;2^{d-2}(r^&#42;)$ and $\mathcal{W}&#95;1$ are compact and convex, so CGMT (Thrampoulidis, Oymak, and Hassibi 2015, Theorem 3(ii)) gives, for every $t \in \mathbb{R}$,
 
-  $$\mathbb{P}\big(\Phi_1(\tilde{G}) \ge t\big) \le 2\,\mathbb{P}\big(\phi_1(g, h) \ge t\big),$$
+  $$\mathbb{P}\big(\Phi&#95;1(\tilde{G}) \ge t\big) \le 2\,\mathbb{P}\big(\phi&#95;1(g, h) \ge t\big),$$
 
   where $\phi&#95;1(g, h) := \min&#95;{\|\tilde{p}\|&#95;2 \le r^&#42;} \max&#95;{w \in \mathcal{W}&#95;1} \big(\|\tilde{p}\|&#95;2 \langle g, w \rangle - \|w\|&#95;2 \langle h, \tilde{p} \rangle + \langle \Xi&#95;{\mathrm{key}}, w \rangle\big)$ with independent $g \sim \mathcal{N}(0, I&#95;{nT})$ and $h \sim \mathcal{N}(0, I&#95;{d-2})$. Choosing the single feasible vector $\tilde{p} = r^&#42; h / \|h\|&#95;2$ (independent of $w$) bounds the minimum from above:
 
-  $$\phi_1(g, h) \le \max_{w \in \mathcal{W}_1} \big(\langle r^* g + \Xi_{\mathrm{key}}, w \rangle - r^* \|w\|_2 \|h\|_2\big).$$
+  $$\phi&#95;1(g, h) \le \max&#95;{w \in \mathcal{W}&#95;1} \big(\langle r^&#42; g + \Xi&#95;{\mathrm{key}}, w \rangle - r^&#42; \|w\|&#95;2 \|h\|&#95;2\big).$$
 
   Because $v = \Pi&#95;K(v) + \Pi&#95;{K^\circ}(v)$ and $\langle \Pi&#95;K(v), w \rangle \le 0$ for all $w \in K^\circ$, we have $\langle v, w \rangle \le \|\Pi&#95;{K^\circ}(v)\|&#95;2 \|w\|&#95;2$, hence
 
-  $$\phi_1(g, h) \le \max_{w \in \mathcal{W}_1} \|w\|_2 \Big(\|\Pi_{K^\circ}(r^* g + \Xi_{\mathrm{key}})\|_2 - r^* \|h\|_2\Big).$$
+  $$\phi&#95;1(g, h) \le \max&#95;{w \in \mathcal{W}&#95;1} \|w\|&#95;2 \Big(\|\Pi&#95;{K^\circ}(r^&#42; g + \Xi&#95;{\mathrm{key}})\|&#95;2 - r^&#42; \|h\|&#95;2\Big).$$
 
 * *Step 3 (Concentration):* For $\alpha \le \alpha&#95;c(\rho, T) - \epsilon$, we have $\alpha f(\tau^&#42;) \le 1 - \epsilon f(\tau^&#42;) < 1$. Since $\mathbb{E}[\|\Pi&#95;{K^\circ}(r^&#42; g + \Xi&#95;{\mathrm{key}})\|&#95;2^2] = n (r^&#42;)^2 f(\tau^&#42;)$ and $\|h\|&#95;2$ concentrates around $\sqrt{d - 2}$, Bernstein's inequality and $\chi^2$ concentration give $\|\Pi&#95;{K^\circ}(r^&#42; g + \Xi&#95;{\mathrm{key}})\|&#95;2 - r^&#42; \|h\|&#95;2 \le -\delta&#95;0 \sqrt{d}$ with probability $\ge 1 - 4e^{-cd}$ for a constant $\delta&#95;0 > 0$. Using $\|w\|&#95;2 \ge 1/\sqrt{n}$, on this event $\phi&#95;1(g, h) \le -\delta&#95;0 \sqrt{d/n} \le -\delta&#95;0 / (2\sqrt{\alpha})$. Setting $t = -\delta&#95;0 / (4\sqrt{\alpha})$ yields $\mathbb{P}(\Phi&#95;1(\tilde{G}) \ge -\delta&#95;0 / (4\sqrt{\alpha})) \le 8 e^{-cd}$, proving strict feasibility with margin $\ge \delta&#95;0 / (4\sqrt{\alpha})$. $\blacksquare$
 
 **Proof of Part 2 ($\alpha \ge \alpha&#95;c(\rho, T) + \epsilon$: infeasibility).**
 * *Step 1 (Sphere normalization and $O(1)$ bound on $(\tau&#95;v, \tau&#95;k)$):* For any unit vector $(\hat{\tau}&#95;v, \hat{\tau}&#95;k) \in S^1$, let $U&#95;t = \hat{\tau}&#95;k(\rho + \xi&#95;{1,k} - \xi&#95;{t,k}) + \hat{\tau}&#95;v(y a&#95;v + \xi&#95;{1,v} - \xi&#95;{t,v})$ ($t \ge 2$). Conditioned on $y \in \{\pm 1\}$, $(U&#95;2, \dots, U&#95;T)$ has Gaussian covariance $\succeq I&#95;{T-1}$, so by compactness of $S^1$, $c&#95;{\min}^2 := \min&#95;{S^1} \mathbb{E}[\mathrm{dist}^2(\hat{\tau}&#95;k \Xi&#95;{1,\mathrm{key}} + \hat{\tau}&#95;v \Xi&#95;{1,\mathrm{val}}, C&#95;T)] > 0$. A constant-size $S^1$ net plus Bernstein's inequality gives
 
-  $$\inf_{S^1} \|\Pi_{K^\circ}(\hat{\tau}_k \Xi_{\mathrm{key}} + \hat{\tau}_v \Xi_{\mathrm{val}})\|_2 \ge \frac{c_{\min}}{2}\sqrt{n}$$
+  $$\inf&#95;{S^1} \|\Pi&#95;{K^\circ}(\hat{\tau}&#95;k \Xi&#95;{\mathrm{key}} + \hat{\tau}&#95;v \Xi&#95;{\mathrm{val}})\|&#95;2 \ge \frac{c&#95;{\min}}{2}\sqrt{n}$$
 
   with probability $\ge 1 - C&#95;1 e^{-c&#95;1 n}$. This immediately rules out $\tilde{p} = 0$ (which requires that projection norm to vanish). For $\tilde{p} \neq 0$, divide $p$ by $\|\tilde{p}\|&#95;2$ so that $\tilde{p} \in S^{d-3}$ and $(\tau&#95;v, \tau&#95;k) = (p&#95;{\mathrm{val}}/\|\tilde{p}\|&#95;2, p&#95;{\mathrm{key}}/\|\tilde{p}\|&#95;2)$. On the high-probability event $\|\tilde{G}\|&#95;{\mathrm{op}} \le C&#95;G \sqrt{d}$ (probability $\ge 1 - 2e^{-d/2}$), feasibility forces $\langle \tilde{G}\tilde{p} + \tau&#95;k \Xi&#95;{\mathrm{key}} + \tau&#95;v \Xi&#95;{\mathrm{val}}, w \rangle < 0$ for all $w \in K^\circ \cap B&#95;1$, so
 
-  $$\|\Pi_{K^\circ}(\tau_k \Xi_{\mathrm{key}} + \tau_v \Xi_{\mathrm{val}})\|_2 \le \|\tilde{G}\tilde{p}\|_2 \le C_G \sqrt{d}.$$
+  $$\|\Pi&#95;{K^\circ}(\tau&#95;k \Xi&#95;{\mathrm{key}} + \tau&#95;v \Xi&#95;{\mathrm{val}})\|&#95;2 \le \|\tilde{G}\tilde{p}\|&#95;2 \le C&#95;G \sqrt{d}.$$
 
   Dividing by $\frac{c&#95;{\min}}{2}\sqrt{n}$ bounds $\|(\tau&#95;v, \tau&#95;k)\|&#95;2 \le T&#95;0 := \frac{4 C&#95;G}{c&#95;{\min}\sqrt{\alpha}} = O(1)$, independent of $d$.
 
 * *Step 2 (2D $\eta$-net over $B&#95;2^2(T&#95;0)$):* Define
 
-  $$\Phi_{\mathrm{sph}}(\tau_v, \tau_k; \tilde{G}) := \min_{\tilde{p} \in S^{d-3}} \max_{w \in K^\circ \cap B_1} \langle \tilde{G}\tilde{p} + \tau_k \Xi_{\mathrm{key}} + \tau_v \Xi_{\mathrm{val}},\, w \rangle.$$
+  $$\Phi&#95;{\mathrm{sph}}(\tau&#95;v, \tau&#95;k; \tilde{G}) := \min&#95;{\tilde{p} \in S^{d-3}} \max&#95;{w \in K^\circ \cap B&#95;1} \langle \tilde{G}\tilde{p} + \tau&#95;k \Xi&#95;{\mathrm{key}} + \tau&#95;v \Xi&#95;{\mathrm{val}},\, w \rangle.$$
 
   Note that $\Phi&#95;{\mathrm{sph}} \ge 0$ (achieved at $w = 0$), and $\Phi&#95;{\mathrm{sph}} = 0$ if $(\tau&#95;v, \tau&#95;k)$ is feasible. On the event $\max(\|\Xi&#95;{\mathrm{key}}\|&#95;2, \|\Xi&#95;{\mathrm{val}}\|&#95;2) \le C&#95;\Xi \sqrt{d}$ (probability $\ge 1 - 4e^{-c&#95;2 d}$), $d^{-1/2}\Phi&#95;{\mathrm{sph}}(\cdot; \tilde{G})$ is $\sqrt{2}\,C&#95;\Xi$-Lipschitz on $B&#95;2^2(T&#95;0)$.
   By Sections 2.1 and 2.2, every $(\tau&#95;v', \tau&#95;k') \in \mathbb{R}^2$ satisfies
 
-  $$F_0(\tau_v', \tau_k', 1) \ge F_0(0, \tau_k', 1) = f(\tau_k') \ge \min_{\tau \ge 0} f(\tau) = \frac{1}{\alpha_c(\rho, T)}.$$
+  $$F&#95;0(\tau&#95;v', \tau&#95;k', 1) \ge F&#95;0(0, \tau&#95;k', 1) = f(\tau&#95;k') \ge \min&#95;{\tau \ge 0} f(\tau) = \frac{1}{\alpha&#95;c(\rho, T)}.$$
 
   Hence for $\alpha \ge \alpha&#95;c(\rho, T) + \epsilon$, $\sqrt{\alpha F&#95;0(\tau&#95;v', \tau&#95;k', 1)} - 1 \ge \sqrt{1 + \epsilon/\alpha&#95;c(\rho, T)} - 1 =: 2\delta&#95;1 > 0$. Cover $B&#95;2^2(T&#95;0)$ by an $\eta$-net $\mathcal{N}&#95;\eta$ with $\eta := \delta&#95;1 / (2\sqrt{2}\,C&#95;\Xi)$, of constant size $M&#95;\eta = O(T&#95;0^2 / \eta^2)$. If any feasible point exists in $B&#95;2^2(T&#95;0)$, its nearest net point $(\tau&#95;v', \tau&#95;k') \in \mathcal{N}&#95;\eta$ satisfies $\Phi&#95;{\mathrm{sph}}(\tau&#95;v', \tau&#95;k'; \tilde{G}) \le \frac{\delta&#95;1}{2}\sqrt{d}$.
 
 * *Step 3 (Gordon's inequality on the sphere and union bound):* Gordon's minimax inequality (Gordon 1985; Thrampoulidis et al. 2015, Lemma 3.1) holds for arbitrary compact sets $S&#95;u = S^{d-3}$ and $S&#95;w = K^\circ \cap B&#95;1$ without convexity on $S&#95;u$. In the auxiliary problem, $\tilde{p} = h / \|h\|&#95;2 \in S^{d-3}$ minimizes $-\|w\|&#95;2 \langle h, \tilde{p} \rangle$ simultaneously for all $w \in K^\circ \cap B&#95;1$, yielding
 
-  $$\mathbb{P}\!\left(\Phi_{\mathrm{sph}}(\tau_v', \tau_k'; \tilde{G}) \le \frac{\delta_1}{2}\sqrt{d}\right) \le 2\,\mathbb{P}\!\left(\Big(\|\Pi_{K^\circ}(g + \tau_k' \Xi_{\mathrm{key}} + \tau_v' \Xi_{\mathrm{val}})\|_2 - \|h\|_2\Big)_+ \le \frac{\delta_1}{2}\sqrt{d}\right).$$
+  $$\mathbb{P}\!\left(\Phi&#95;{\mathrm{sph}}(\tau&#95;v', \tau&#95;k'; \tilde{G}) \le \frac{\delta&#95;1}{2}\sqrt{d}\right) \le 2\,\mathbb{P}\!\left(\Big(\|\Pi&#95;{K^\circ}(g + \tau&#95;k' \Xi&#95;{\mathrm{key}} + \tau&#95;v' \Xi&#95;{\mathrm{val}})\|&#95;2 - \|h\|&#95;2\Big)&#95;+ \le \frac{\delta&#95;1}{2}\sqrt{d}\right).$$
 
   By Bernstein's inequality (uniformly on $B&#95;2^2(T&#95;0)$) and $\chi&#95;{d-2}$ concentration, each net point violates this event with probability $\le 4e^{-c&#95;3 d}$. A union bound over the $M&#95;\eta = O(1)$ net points gives $\mathbb{P}(\text{Att-SVM strictly feasible}) \le C e^{-cd}$. $\blacksquare$
 
@@ -265,19 +265,19 @@ This is consistent with `RESULTS 5`, but not confirmed by existing data (the zer
 
 Start from the Att-SVM primal:
 
-$$\|p_{\mathrm{mm}}\|_2 = \min_{p \in \mathbb{R}^d} \|p\|_2 \quad \text{s.t.} \quad (x_{i,1} - x_{i,t})^\top p \ge 1 \ \forall\, i \in [n],\ t \ge 2.$$
+$$\|p&#95;{\mathrm{mm}}\|&#95;2 = \min&#95;{p \in \mathbb{R}^d} \|p\|&#95;2 \quad \text{s.t.} \quad (x&#95;{i,1} - x&#95;{i,t})^\top p \ge 1 \ \forall\, i \in [n],\ t \ge 2.$$
 
 Write $z&#95;i = B&#95;m \lambda&#95;i \in C&#95;T^\circ$ ($\lambda&#95;i \ge 0$), where $B&#95;m$ has columns $e&#95;t - e&#95;1$ ($t \ge 2$). Then $(z&#95;i)&#95;1 = -\mathbf{1}^\top \lambda&#95;i$, so $\mathbf{1}^\top \lambda&#95;i = \langle -e&#95;1, z&#95;i \rangle$. By Lagrangian duality (setting $p&#95;{\mathrm{val}} = 0$ per Section 2.1):
 
-$$\frac{1}{2}\|p_{\mathrm{mm}}\|_2^2 = \min_{c_k \in \mathbb{R},\, \tilde{p} \in \mathbb{R}^{d-2}} \max_{z \in (C_T^\circ)^n} \ \frac{1}{2}(c_k^2 + \|\tilde{p}\|_2^2) + \sum_{i=1}^n \langle z_i,\, \tilde{G}_i \tilde{p} + c_k \Xi_{i,\mathrm{key}} - e_1 \rangle.$$
+$$\frac{1}{2}\|p&#95;{\mathrm{mm}}\|&#95;2^2 = \min&#95;{c&#95;k \in \mathbb{R},\, \tilde{p} \in \mathbb{R}^{d-2}} \max&#95;{z \in (C&#95;T^\circ)^n} \ \frac{1}{2}(c&#95;k^2 + \|\tilde{p}\|&#95;2^2) + \sum&#95;{i=1}^n \langle z&#95;i,\, \tilde{G}&#95;i \tilde{p} + c&#95;k \Xi&#95;{i,\mathrm{key}} - e&#95;1 \rangle.$$
 
 Applying the CGMT substitution to $\langle z, \tilde{G}\tilde{p} \rangle$ with $r = \|\tilde{p}\|&#95;2 \ge 0$ gives
 
-$$\min_{c_k \in \mathbb{R},\, r \ge 0} \max_{z \in (C_T^\circ)^n} \ \frac{1}{2}(c_k^2 + r^2) + \sum_{i=1}^n \langle z_i,\, r g_i + c_k \Xi_{i,\mathrm{key}} - e_1 \rangle - r \|h\|_2 \|z\|_2.$$
+$$\min&#95;{c&#95;k \in \mathbb{R},\, r \ge 0} \max&#95;{z \in (C&#95;T^\circ)^n} \ \frac{1}{2}(c&#95;k^2 + r^2) + \sum&#95;{i=1}^n \langle z&#95;i,\, r g&#95;i + c&#95;k \Xi&#95;{i,\mathrm{key}} - e&#95;1 \rangle - r \|h\|&#95;2 \|z\|&#95;2.$$
 
 Because $K^\circ = (C&#95;T^\circ)^n$ is a cone, the supremum over $z$ is $0$ if $\|\Pi&#95;{K^\circ}(rg + c&#95;k \Xi&#95;{\mathrm{key}} - e&#95;1)\|&#95;2 \le r \|h\|&#95;2$ and $+\infty$ otherwise. Dividing by $\sqrt{d}$ yields the **2D convex program**:
 
-$$M^* := \min_{c_k \in \mathbb{R},\, r \ge 0} \sqrt{c_k^2 + r^2} \quad \text{s.t.} \quad \sqrt{\alpha\, F_1(0, c_k, r)} \le r.$$
+$$M^&#42; := \min&#95;{c&#95;k \in \mathbb{R},\, r \ge 0} \sqrt{c&#95;k^2 + r^2} \quad \text{s.t.} \quad \sqrt{\alpha\, F&#95;1(0, c&#95;k, r)} \le r.$$
 
 *(Convexity check: $v \mapsto \mathrm{dist}(v, C&#95;T)$ is convex and sublinear, so its $L&#95;2(\mathbb{P})$ norm $\sqrt{F&#95;1(0, c&#95;k, r)}$ is convex in $(c&#95;k, r)$ by Minkowski's inequality.)*
 
@@ -289,15 +289,15 @@ $$M^* := \min_{c_k \in \mathbb{R},\, r \ge 0} \sqrt{c_k^2 + r^2} \quad \text{s.t
 
 **Theorem 3 (Norm, alignment, and fresh-data selection limits).** Assume $\alpha \le \alpha&#95;c(\rho, T) - \epsilon$ ($\epsilon > 0$). Let
 
-$$S_{\mathrm{2D}} := \{(c_v, c_k, r) \in \mathbb{R}^2 \times \mathbb{R}_{\ge 0} : \sqrt{\alpha F_1(c_v, c_k, r)} \le r\}.$$
+$$S&#95;{\mathrm{2D}} := \{(c&#95;v, c&#95;k, r) \in \mathbb{R}^2 \times \mathbb{R}&#95;{\ge 0} : \sqrt{\alpha F&#95;1(c&#95;v, c&#95;k, r)} \le r\}.$$
 
 Then $S&#95;{\mathrm{2D}}$ is closed and convex with nonempty interior, and minimizing $c&#95;v^2 + c&#95;k^2 + r^2$ over $S&#95;{\mathrm{2D}}$ has a unique minimizer $(0, c&#95;k^&#42;, r^&#42;)$ with $r^&#42; > 0$. Setting $M^&#42; := \sqrt{(c&#95;k^&#42;)^2 + (r^&#42;)^2}$ and $\cos\theta^&#42; := c&#95;k^&#42; / M^&#42;$, for every $\eta > 0$ there exist $C, c > 0$ such that with probability $\ge 1 - C e^{-cd}$, Att-SVM is feasible and its unique solution $p&#95;{\mathrm{mm}}$ satisfies
 
-$$\big\|(p_{\mathrm{mm},\mathrm{val}},\, p_{\mathrm{mm},\mathrm{key}},\, \|\tilde{p}_{\mathrm{mm}}\|_2) - (0, c_k^*, r^*)\big\|_2 \le \eta.$$
+$$\big\|(p&#95;{\mathrm{mm},\mathrm{val}},\, p&#95;{\mathrm{mm},\mathrm{key}},\, \|\tilde{p}&#95;{\mathrm{mm}}\|&#95;2) - (0, c&#95;k^&#42;, r^&#42;)\big\|&#95;2 \le \eta.$$
 
 Consequently, $\|p&#95;{\mathrm{mm}}\|&#95;2 \xrightarrow{\mathbb{P}} M^&#42;$, $p&#95;{\mathrm{mm},\mathrm{val}}/\|p&#95;{\mathrm{mm}}\|&#95;2 \xrightarrow{\mathbb{P}} 0$, $\cos(p&#95;{\mathrm{mm}}, e&#95;{\mathrm{key}}) \xrightarrow{\mathbb{P}} \cos\theta^&#42;$, and
 
-$$F_{\mathrm{test}}(p_{\mathrm{mm}}) \xrightarrow{\mathbb{P}} \mathbb{P}\!\left(Z_1 + \rho \cos\theta^* > \max_{t=2,\dots,T} Z_t\right), \qquad Z_1, \dots, Z_T \stackrel{\text{iid}}{\sim} \mathcal{N}(0, 1).$$
+$$F&#95;{\mathrm{test}}(p&#95;{\mathrm{mm}}) \xrightarrow{\mathbb{P}} \mathbb{P}\!\left(Z&#95;1 + \rho \cos\theta^&#42; > \max&#95;{t=2,\dots,T} Z&#95;t\right), \qquad Z&#95;1, \dots, Z&#95;T \stackrel{\text{iid}}{\sim} \mathcal{N}(0, 1).$$
 
 *Proof.*
 * *Step 1 (Well-posedness of $S&#95;{\mathrm{2D}}$ and an $O(1)$ norm cap):* Since $\alpha \le \alpha&#95;c(\rho, T) - \epsilon$, $(0, \tau^&#42; R, R)$ lies strictly inside $S&#95;{\mathrm{2D}}$ for large $R$, so $\mathrm{int}(S&#95;{\mathrm{2D}}) \neq \emptyset$. Strict convexity of $c&#95;v^2 + c&#95;k^2 + r^2$ gives a unique minimizer $(c&#95;v^&#42;, c&#95;k^&#42;, r^&#42;)$; evenness in $c&#95;v$ (Section 2.1) forces $c&#95;v^&#42; = 0$, and $F&#95;1(c&#95;v, c&#95;k, 0) > 0$ forces $r^&#42; > 0$. Meanwhile, Theorem 2 Part 1 produces a feasible vector $(0, 1, \tilde{p})$ with margin $\ge \delta&#95;0 / (4\sqrt{\alpha})$ and $\|\tilde{p}\|&#95;2 \le r&#95;0^&#42; := 1/\tau^&#42;$ with probability $\ge 1 - 8e^{-cd}$, capping $\|p&#95;{\mathrm{mm}}\|&#95;2 \le M&#95;1 := \frac{4\sqrt{\alpha}}{\delta&#95;0}\sqrt{1 + (r&#95;0^&#42;)^2}$.
@@ -306,26 +306,26 @@ $$F_{\mathrm{test}}(p_{\mathrm{mm}}) \xrightarrow{\mathbb{P}} \mathbb{P}\!\left(
 
 * *Step 3 (Excluding everything outside the $\eta$-ball around $(0, c&#95;k^&#42;, r^&#42;)$):* Fix $\eta > 0$ and define the compact exterior set
 
-  $$K_\eta := \{(c_v, c_k, r) \in B_2^3(M^* + \delta/2) : \|(c_v, c_k, r) - (0, c_k^*, r^*)\|_2 \ge \eta\}.$$
+  $$K&#95;\eta := \{(c&#95;v, c&#95;k, r) \in B&#95;2^3(M^&#42; + \delta/2) : \|(c&#95;v, c&#95;k, r) - (0, c&#95;k^&#42;, r^&#42;)\|&#95;2 \ge \eta\}.$$
 
   Choose $\delta > 0$ smaller than the strict-convexity gap $\min&#95;{S&#95;{\mathrm{2D}} \cap \{\|\cdot - (0, c&#95;k^&#42;, r^&#42;)\|&#95;2 \ge \eta\}} \sqrt{c&#95;v^2 + c&#95;k^2 + r^2} - M^&#42;$ so that $K&#95;\eta \cap S&#95;{\mathrm{2D}} = \emptyset$. By continuity on compact $K&#95;\eta$,
 
-  $$\zeta_0 := \min_{(c_v, c_k, r) \in K_\eta} \Big(\sqrt{\alpha F_1(c_v, c_k, r)} - r\Big) > 0.$$
+  $$\zeta&#95;0 := \min&#95;{(c&#95;v, c&#95;k, r) \in K&#95;\eta} \Big(\sqrt{\alpha F&#95;1(c&#95;v, c&#95;k, r)} - r\Big) > 0.$$
 
   First exclude tiny $r$: on $B&#95;2^2(M^&#42; + 1)$, $c&#95;{\mathrm{low}}^2 := \min F&#95;1(c&#95;v, c&#95;k, 0) > 0$ (even at $c&#95;v = c&#95;k = 0$, $\mathrm{dist}^2(-e&#95;1, C&#95;T) = 1 - 1/T > 0$), so Bernstein's inequality plus $\|\tilde{G}\|&#95;{\mathrm{op}} \le C&#95;G \sqrt{d}$ rules out any feasible point with $r \le \eta&#95;0 := \frac{c&#95;{\mathrm{low}}\sqrt{\alpha}}{4 C&#95;G}$ with probability $\ge 1 - Ce^{-cd}$.
   On the remaining compact set $K&#95;\eta' := K&#95;\eta \cap \{r \ge \eta&#95;0\}$, define
 
-  $$\Phi_{\mathrm{sph}}^{(1)}(c_v, c_k, r; \tilde{G}) := \min_{\tilde{p} \in S^{d-3}(r)} \max_{w \in K^\circ \cap B_1} \langle \tilde{G}\tilde{p} + c_k \Xi_{\mathrm{key}} + c_v \Xi_{\mathrm{val}} - e_1, w \rangle.$$
+  $$\Phi&#95;{\mathrm{sph}}^{(1)}(c&#95;v, c&#95;k, r; \tilde{G}) := \min&#95;{\tilde{p} \in S^{d-3}(r)} \max&#95;{w \in K^\circ \cap B&#95;1} \langle \tilde{G}\tilde{p} + c&#95;k \Xi&#95;{\mathrm{key}} + c&#95;v \Xi&#95;{\mathrm{val}} - e&#95;1, w \rangle.$$
 
   On the high-probability event $\|\tilde{G}\|&#95;{\mathrm{op}} \le C&#95;G\sqrt{d}$ and $\max(\|\Xi&#95;{\mathrm{key}}\|&#95;2, \|\Xi&#95;{\mathrm{val}}\|&#95;2) \le C&#95;\Xi\sqrt{d}$, $d^{-1/2}\Phi&#95;{\mathrm{sph}}^{(1)}$ is $(C&#95;G + \sqrt{2}\,C&#95;\Xi)$-Lipschitz in $(c&#95;v, c&#95;k, r)$. Cover $K&#95;\eta'$ by a constant-size 3D net $\mathcal{M}$ of mesh $\eta&#95;3 := \zeta&#95;0 / [4(C&#95;G + \sqrt{2}\,C&#95;\Xi)]$. Applying Gordon's sphere inequality at each net point $(c&#95;v', c&#95;k', r') \in \mathcal{M}$ gives
 
-  $$\mathbb{P}\!\left(\Phi_{\mathrm{sph}}^{(1)}(c_v', c_k', r'; \tilde{G}) \le \frac{\zeta_0}{4}\sqrt{d}\right) \le 2\,\mathbb{P}\!\left(\Big(\big\|\Pi_{K^\circ}(r' g + c_k' \Xi_{\mathrm{key}} + c_v' \Xi_{\mathrm{val}} - e_1)\big\|_2 - r'\|h\|_2\Big)_+ \le \frac{\zeta_0}{4}\sqrt{d}\right).$$
+  $$\mathbb{P}\!\left(\Phi&#95;{\mathrm{sph}}^{(1)}(c&#95;v', c&#95;k', r'; \tilde{G}) \le \frac{\zeta&#95;0}{4}\sqrt{d}\right) \le 2\,\mathbb{P}\!\left(\Big(\big\|\Pi&#95;{K^\circ}(r' g + c&#95;k' \Xi&#95;{\mathrm{key}} + c&#95;v' \Xi&#95;{\mathrm{val}} - e&#95;1)\big\|&#95;2 - r'\|h\|&#95;2\Big)&#95;+ \le \frac{\zeta&#95;0}{4}\sqrt{d}\right).$$
 
   Since $\sqrt{\alpha F&#95;1(c&#95;v', c&#95;k', r')} - r' \ge \zeta&#95;0$, Bernstein's inequality and $\chi&#95;{d-2}$ concentration bound each net point by $4e^{-c&#95;3 d}$. A union bound over $|\mathcal{M}| = O(1)$ rules out all of $K&#95;\eta'$ with probability $\ge 1 - C' e^{-c' d}$.
 
 * *Step 4 (Fresh-data selection limit):* Steps 2 and 3 trap $(p&#95;{\mathrm{mm},\mathrm{val}}, p&#95;{\mathrm{mm},\mathrm{key}}, \|\tilde{p}&#95;{\mathrm{mm}}\|&#95;2)$ inside the $\eta$-ball around $(0, c&#95;k^&#42;, r^&#42;)$ with probability $1 - O(e^{-cd})$. On an independent test sequence $X&#95;{\mathrm{test}}$,
 
-  $$(x_1 - x_t)^\top p_{\mathrm{mm}} = p_{\mathrm{mm},\mathrm{key}}(\rho + \xi_{1,\mathrm{key}} - \xi_{t,\mathrm{key}}) + p_{\mathrm{mm},\mathrm{val}}(y_{\mathrm{test}} a_v + \xi_{1,\mathrm{val}} - \xi_{t,\mathrm{val}}) + \|\tilde{p}_{\mathrm{mm}}\|_2(\tilde{g}_1 - \tilde{g}_t).$$
+  $$(x&#95;1 - x&#95;t)^\top p&#95;{\mathrm{mm}} = p&#95;{\mathrm{mm},\mathrm{key}}(\rho + \xi&#95;{1,\mathrm{key}} - \xi&#95;{t,\mathrm{key}}) + p&#95;{\mathrm{mm},\mathrm{val}}(y&#95;{\mathrm{test}} a&#95;v + \xi&#95;{1,\mathrm{val}} - \xi&#95;{t,\mathrm{val}}) + \|\tilde{p}&#95;{\mathrm{mm}}\|&#95;2(\tilde{g}&#95;1 - \tilde{g}&#95;t).$$
 
   Since the event $\{ (x&#95;1 - x&#95;t)^\top p&#95;{\mathrm{mm}} > 0 \ \forall t \ge 2 \}$ has probability continuous in $(p&#95;{\mathrm{mm},\mathrm{val}}, p&#95;{\mathrm{mm},\mathrm{key}}, \|\tilde{p}&#95;{\mathrm{mm}}\|&#95;2)$, $F&#95;{\mathrm{test}}(p&#95;{\mathrm{mm}})$ converges in probability to $\mathbb{P}(Z&#95;1 + \rho\cos\theta^&#42; > \max&#95;{t \ge 2} Z&#95;t)$. $\blacksquare$
 
@@ -335,11 +335,11 @@ $$F_{\mathrm{test}}(p_{\mathrm{mm}}) \xrightarrow{\mathbb{P}} \mathbb{P}\!\left(
 
 When $\alpha > \alpha&#95;c(\rho, T)$, the hard-margin Att-SVM is infeasible. Introducing sequence-level slack $\xi&#95;i \ge 0$ with $O(1/d)$ penalty weight ($\tilde{C} > 0$ fixed) keeps the convex QP bounded for all $(\alpha, \rho, T)$:
 
-$$\min_{p \in \mathbb{R}^d,\, \xi \ge 0} \ \frac{1}{2}\|p\|_2^2 + \frac{\tilde{C}}{d}\sum_{i=1}^n \xi_i \quad \text{s.t.} \quad (x_{i,1} - x_{i,t})^\top p \ge 1 - \xi_i \ \forall\, i \in [n],\ t \ge 2.$$
+$$\min&#95;{p \in \mathbb{R}^d,\, \xi \ge 0} \ \frac{1}{2}\|p\|&#95;2^2 + \frac{\tilde{C}}{d}\sum&#95;{i=1}^n \xi&#95;i \quad \text{s.t.} \quad (x&#95;{i,1} - x&#95;{i,t})^\top p \ge 1 - \xi&#95;i \ \forall\, i \in [n],\ t \ge 2.$$
 
 In the dual, each $\lambda&#95;i \ge 0$ is capped by $\mathbf{1}^\top \lambda&#95;i \le \tilde{C}/d$, placing $z&#95;i = B&#95;m \lambda&#95;i$ inside the truncated cone $C^\circ&#95;{\le \tilde{C}/d} := \{z \in C&#95;T^\circ : -z&#95;1 \le \tilde{C}/d\}$. Rescaling $\tilde{z}&#95;i = d\, z&#95;i \in C^\circ&#95;{\le \tilde{C}}$ and using the identity $-\|z\|&#95;2 = -\frac{1}{d}\sqrt{\sum&#95;i \|\tilde{z}&#95;i\|&#95;2^2} = \max&#95;{\beta > 0}\big(-\frac{\beta}{2} - \frac{1}{2\beta d^2}\sum&#95;i \|\tilde{z}&#95;i\|&#95;2^2\big)$ inside CGMT (with $\|h\|&#95;2/\sqrt{d} \to 1$) yields the finite-valued scalar saddle point:
 
-$$\min_{c_k \in \mathbb{R},\, r \ge 0} \max_{\beta > 0} \ \frac{1}{2}(c_k^2 + r^2) - \frac{r \beta}{2} + \alpha\,\mathbb{E}\!\left[\max_{\tilde{z} \in C^\circ_{\le \tilde{C}}} \left( \langle \tilde{z},\, r g + c_k \Xi_{1,\mathrm{key}} - e_1 \rangle - \frac{r}{2\beta}\|\tilde{z}\|_2^2 \right)\right].$$
+$$\min&#95;{c&#95;k \in \mathbb{R},\, r \ge 0} \max&#95;{\beta > 0} \ \frac{1}{2}(c&#95;k^2 + r^2) - \frac{r \beta}{2} + \alpha\,\mathbb{E}\!\left[\max&#95;{\tilde{z} \in C^\circ&#95;{\le \tilde{C}}} \left( \langle \tilde{z},\, r g + c&#95;k \Xi&#95;{1,\mathrm{key}} - e&#95;1 \rangle - \frac{r}{2\beta}\|\tilde{z}\|&#95;2^2 \right)\right].$$
 
 Sending $\tilde{C} \to \infty$ evaluates the inner max to $\frac{\beta}{2r} \mathrm{dist}^2(rg + c&#95;k\Xi&#95;{1,\mathrm{key}} - e&#95;1, C&#95;T)$, and maximizing over $\beta > 0$ recovers the Section 3 program.
 
